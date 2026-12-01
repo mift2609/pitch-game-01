@@ -14,6 +14,16 @@ PITCH = (
 
 
 def main() -> None:
+    # Competition gate: the pitch must be a single non-blank line of at most
+    # 140 characters (the trailing newline is not part of the pitch).
+    if not PITCH or not PITCH.strip():
+        raise ValueError("pitch must not be blank")
+    if "\n" in PITCH or "\r" in PITCH:
+        raise ValueError("pitch must be a single line")
+    if len(PITCH) > 140:
+        raise ValueError(
+            f"pitch is {len(PITCH)} characters, over the 140-character limit"
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(PITCH + "\n")
